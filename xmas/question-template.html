@@ -563,12 +563,27 @@
       margin-bottom: 18px;
     }
 
+    .final-summary-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .final-time-box {
       padding: 14px 16px;
       border-radius: 14px;
       background: rgba(7, 18, 36, 0.78);
       border: 1px solid rgba(251, 191, 36, 0.35);
       margin-bottom: 16px;
+    }
+
+    .final-summary-row .final-time-box {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
     }
 
     .final-time-label {
@@ -750,6 +765,14 @@
         font-size: 0.85rem;
         margin-bottom: 14px;
       }
+
+      .final-summary-row .final-time-box {
+        padding: 11px 10px;
+      }
+
+      .final-summary-row .final-time-num {
+        font-size: 1.75rem;
+      }
     }
 
     @media (max-height: 500px) {
@@ -796,6 +819,10 @@
         <div class="stat-pill">
           <span class="stat-label">Found</span>
           <span class="stat-value" id="foundCountEl">0 / 0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Opened</span>
+          <span class="stat-value" id="openCountEl">0</span>
         </div>
         <div class="stat-pill">
           <span class="stat-label">Time</span>
@@ -851,10 +878,16 @@
         <div class="modal-card">
           <span class="modal-badge">Mission Complete!</span>
           <h2>All Items Found! 🎉</h2>
-          <div class="final-time-box">
-            <div class="final-time-label">Completion Time</div>
-            <div class="final-time-num" id="finalTimeEl">00:00.0</div>
-            <div class="record-tag" id="newRecordTag" style="display: none;">★ New Personal Best!</div>
+          <div class="final-summary-row">
+            <div class="final-time-box">
+              <div class="final-time-label">Completion Time</div>
+              <div class="final-time-num" id="finalTimeEl">00:00.0</div>
+              <div class="record-tag" id="newRecordTag" style="display: none;">★ New Personal Best!</div>
+            </div>
+            <div class="final-time-box">
+              <div class="final-time-label">Opened</div>
+              <div class="final-time-num" id="finalOpenCountEl">0</div>
+            </div>
           </div>
           <div class="stats-row">
             <div class="mini-stat">
@@ -885,6 +918,7 @@
       const questionId = rawQuestion ? rawQuestion.trim() : "q1001";
       const isValidQuestionId = /^[a-zA-Z0-9_-]+$/.test(questionId);
       const BEST_TIME_KEY = `polyu_xmas_seek_best_ms_${questionId}_v1`;
+      const OPEN_COUNT_KEY = `polyu_xmas_seek_open_count_${questionId}_v1`;
 
       // State
       let targets = [];
@@ -898,6 +932,7 @@
       let elapsedMs = 0;
       let rafId = null;
       let toastTimer = null;
+      let currentOpenCount = 0;
 
       // Elements
       const appEl = document.querySelector(".app");
@@ -908,11 +943,13 @@
       const fxLayer = document.getElementById("fxLayer");
       const targetsGrid = document.getElementById("targetsGrid");
       const foundCountEl = document.getElementById("foundCountEl");
+      const openCountEl = document.getElementById("openCountEl");
       const timerEl = document.getElementById("timerEl");
       const startOverlay = document.getElementById("startOverlay");
       const startBtn = document.getElementById("startBtn");
       const winOverlay = document.getElementById("winOverlay");
       const finalTimeEl = document.getElementById("finalTimeEl");
+      const finalOpenCountEl = document.getElementById("finalOpenCountEl");
       const newRecordTag = document.getElementById("newRecordTag");
       const statItemsEl = document.getElementById("statItemsEl");
       const statAccuracyEl = document.getElementById("statAccuracyEl");
@@ -1127,6 +1164,27 @@
         } catch (_) { }
       }
 
+      function recordQuestionOpen() {
+        let count = currentOpenCount;
+        try {
+          const raw = localStorage.getItem(OPEN_COUNT_KEY);
+          const parsed = raw ? Number(raw) : 0;
+          count = Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : 0;
+          count += 1;
+          localStorage.setItem(OPEN_COUNT_KEY, String(count));
+        } catch (_) {
+          count += 1;
+        }
+        currentOpenCount = count;
+        openCountEl.textContent = String(count);
+        finalOpenCountEl.textContent = String(count);
+      }
+
+      function handlePlayAgain() {
+        recordQuestionOpen();
+        startGame();
+      }
+
       function showBestPreview() {
         const best = loadBestTime();
         if (best && Number.isFinite(best)) {
@@ -1175,6 +1233,7 @@
           : 100;
 
         finalTimeEl.textContent = formatted;
+        finalOpenCountEl.textContent = String(currentOpenCount);
         bannerTimeEl.textContent = formatted;
         newRecordTag.style.display = isNewBest ? "inline-block" : "none";
         statItemsEl.textContent = `${targets.length} / ${targets.length}`;
@@ -1281,6 +1340,7 @@
         });
         updateHud();
         renderTargetsChecklist();
+        recordQuestionOpen();
         showBestPreview();
         fitStageToViewport();
         startBtn.disabled = false;
@@ -1314,8 +1374,8 @@
       // Wire events
       stageSvg.addEventListener("pointerdown", handleStageClick);
       startBtn.addEventListener("click", startGame);
-      playAgainBtn.addEventListener("click", startGame);
-      bannerPlayAgainBtn.addEventListener("click", startGame);
+      playAgainBtn.addEventListener("click", handlePlayAgain);
+      bannerPlayAgainBtn.addEventListener("click", handlePlayAgain);
 
       inspectBtn.addEventListener("click", () => {
         winOverlay.classList.add("hidden");
