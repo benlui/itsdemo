@@ -271,7 +271,7 @@
           : null;
 
         if (!questionId) {
-          errorMsg.textContent = `Invalid code "${codeInput.value.trim()}". Please try again.`;
+          errorMsg.textContent = `Good guess but invalid code "${codeInput.value.trim()}".`;
           codeInput.focus();
           codeInput.select();
           return;
@@ -284,7 +284,7 @@
           nextParams.set("hint", hint.trim());
         }
 
-        window.location.href = `./index-template.html?${nextParams.toString()}`;
+        window.location.href = `./question-template.html?${nextParams.toString()}`;
       });
 
       initSnow();
