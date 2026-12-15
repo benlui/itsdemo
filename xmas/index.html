@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Wish You a ITS'Mas — Enter Game Code</title>
+  <style>
+    :root {
+      --bg-deep: #071224;
+      --bg-mid: #0e203d;
+      --panel: rgba(13, 28, 52, 0.86);
+      --panel-border: rgba(148, 197, 255, 0.24);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.16);
+      --coral: #f87171;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(56, 189, 248, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(185, 28, 28, 0.18), transparent 50%),
+        linear-gradient(170deg, var(--bg-deep) 0%, var(--bg-mid) 60%, #1a1523 100%);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* Ambient snowfall */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      animation: snowfall linear infinite;
+    }
+
+    @keyframes snowfall {
+      0% {
+        transform: translateY(-10px) translateX(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.75;
+      }
+
+      90% {
+        opacity: 0.75;
+      }
+
+      100% {
+        transform: translateY(105vh) translateX(28px);
+        opacity: 0;
+      }
+    }
+
+    .landing-card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      padding: 30px 26px 26px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(16, 33, 62, 0.94), rgba(9, 20, 40, 0.96));
+      border: 1px solid var(--panel-border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .code-form {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .code-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 197, 255, 0.28);
+      background: rgba(7, 18, 36, 0.85);
+      color: #fff;
+      font: inherit;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .code-input::placeholder {
+      color: rgba(148, 163, 184, 0.55);
+      letter-spacing: 0.06em;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .code-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2);
+    }
+
+    .btn-go {
+      appearance: none;
+      border: 1px solid rgba(253, 224, 71, 0.5);
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      font: inherit;
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn-go:hover {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      border-color: rgba(254, 240, 138, 0.8);
+      transform: translateY(-1px);
+    }
+
+    .btn-go:active {
+      transform: translateY(0);
+    }
+
+    .error-msg {
+      min-height: 20px;
+      margin-top: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--coral);
+    }
+
+    @media (max-width: 480px) {
+      .landing-card {
+        padding: 24px 18px 20px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 1.32rem;
+      }
+
+      .code-form {
+        flex-direction: column;
+      }
+
+      .btn-go {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+
+  <main class="landing-card">
+    <span class="badge">ITS Holiday Challenge</span>
+    <h1>🎄 Wish You a ITS'Mas</h1>
+    <p class="subtitle">Enter the 4-character game code below to start your Seek &amp; Find challenge.</p>
+
+    <form class="code-form" id="codeForm" novalidate>
+      <input type="text" id="codeInput" class="code-input" maxlength="4" placeholder="Code"
+        aria-label="Game code (up to 4 characters)" autocomplete="off" autocapitalize="off" spellcheck="false"
+        autofocus />
+      <button type="submit" id="goBtn" class="btn-go">Go</button>
+    </form>
+
+    <p class="error-msg" id="errorMsg" role="alert" aria-live="polite"></p>
+  </main>
+
+  <script src="./js/question-map.js"></script>
+  <script>
+    (() => {
+      const questionMap = typeof QUESTION_MAP !== "undefined" && QUESTION_MAP ? QUESTION_MAP : {};
+
+      const codeForm = document.getElementById("codeForm");
+      const codeInput = document.getElementById("codeInput");
+      const errorMsg = document.getElementById("errorMsg");
+
+      function initSnow() {
+        const snowLayer = document.getElementById("snowLayer");
+        for (let i = 0; i < 28; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          const size = 2 + Math.random() * 4;
+          flake.style.width = `${size}px`;
+          flake.style.height = `${size}px`;
+          flake.style.left = `${Math.random() * 100}%`;
+          flake.style.animationDuration = `${7 + Math.random() * 10}s`;
+          flake.style.animationDelay = `${-Math.random() * 14}s`;
+          snowLayer.appendChild(flake);
+        }
+      }
+
+      codeInput.addEventListener("input", () => {
+        if (errorMsg.textContent) {
+          errorMsg.textContent = "";
+        }
+      });
+
+      codeForm.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const code = codeInput.value.trim().toLowerCase();
+
+        if (!code) {
+          errorMsg.textContent = "Please enter a game code.";
+          codeInput.focus();
+          return;
+        }
+
+        const questionId = Object.prototype.hasOwnProperty.call(questionMap, code)
+          ? questionMap[code]
+          : null;
+
+        if (!questionId) {
+          errorMsg.textContent = `Invalid code "${codeInput.value.trim()}". Please try again.`;
+          codeInput.focus();
+          codeInput.select();
+          return;
+        }
+
+        const inputParams = new URLSearchParams(window.location.search);
+        const nextParams = new URLSearchParams({ q: questionId });
+        const hint = inputParams.get("hint");
+        if (hint !== null && hint.trim() !== "") {
+          nextParams.set("hint", hint.trim());
+        }
+
+        window.location.href = `./index-template.html?${nextParams.toString()}`;
+      });
+
+      initSnow();
+    })();
+  </script>
+</body>
+
+</html>
